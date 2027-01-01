@@ -152,7 +152,8 @@
       $("pairStatus").textContent="Waiting for phone to connect…";
       const scheme=location.protocol==="https:"?"wss":"ws";
       socket=new WebSocket(scheme+"://"+location.host+"/ws/tv/"+pairCode);
-      let heartbeatTimer=null;\n      socket.onopen=()=>{ heartbeatTimer=setInterval(()=>{ if(socket && socket.readyState===WebSocket.OPEN) socket.send(JSON.stringify({type:"heartbeat",role:"tv"})); },20000); };\n      socket.onmessage=(event)=>{
+      let heartbeatTimer=null;
+      socket.onopen=()=>{ heartbeatTimer=setInterval(()=>{ if(socket && socket.readyState===WebSocket.OPEN) socket.send(JSON.stringify({type:"heartbeat",role:"tv"})); },20000); };\n      socket.onmessage=(event)=>{
         let data; try{data=JSON.parse(event.data)}catch{return}
         if(data.type==="connected") $("pairStatus").textContent="TV control channel ready. Enter the code on your phone.";
         else if(data.type==="remote_connected") $("pairStatus").textContent="Phone remote connected.";
