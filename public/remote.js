@@ -15,10 +15,10 @@
     $("pairMessage").textContent="Connecting to SWEEP TV…";
     const scheme=location.protocol==="https:"?"wss":"ws";
     socket=new WebSocket(scheme+"://"+location.host+"/ws/remote/"+code);
-    socket.onopen=()=>{setConnected(true);$("pairing").classList.add("hidden");$("remoteControl").classList.remove("hidden");};
+    let heartbeatTimer=null;\n    socket.onopen=()=>{setConnected(true);$("pairing").classList.add("hidden");$("remoteControl").classList.remove("hidden");heartbeatTimer=setInterval(()=>send("HEARTBEAT"),20000);};
     socket.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.type==="connected"&&!d.tv_connected){setConnected(false,"TV NOT ONLINE");$("pairMessage").textContent="Remote linked. Open the TV pairing screen.";}}catch{}};
     socket.onerror=()=>{$("pairMessage").textContent="Could not connect. Check the pairing code and try again.";setConnected(false);};
-    socket.onclose=()=>{setConnected(false);};
+    socket.onclose=()=>{if(heartbeatTimer)clearInterval(heartbeatTimer);setConnected(false);};
   }
   function send(command,value) {
     if(!socket||socket.readyState!==WebSocket.OPEN){setConnected(false);return;}
