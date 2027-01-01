@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05070b">
+  <title>SWEEP Cloud TV</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+</head>
+<body class="tv-body">
+  <main id="tvApp" class="tv-app">
+    <video id="liveVideo" class="live-video" playsinline autoplay></video>
+    <div class="video-shade"></div>
+    <div class="ambient-glow"></div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">S</span><span>SWEEP <b>CLOUD TV</b></span></div>
+      <div class="top-status"><span class="live-dot"></span><span id="liveStatus">TV READY</span><span id="clock">--:--</span></div>
+    </header>
+
+    <section id="welcome" class="welcome-panel glass">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL SMART TV</div>
+      <h1>Entertainment.<br><em>Your way.</em></h1>
+      <p>Connect your playlist, pair your phone and enjoy your channels on the big screen.</p>
+      <div class="welcome-actions">
+        <button id="startTv" class="btn-primary">Start SWEEP TV <span>→</span></button>
+        <button id="openSetup" class="btn-ghost">Configure IPTV</button>
+      </div>
+      <div class="welcome-note">Use your TV remote · Press OK to select</div>
+    </section>
+
+    <section id="homeHub" class="home-hub hidden">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span><span id="heroKicker">SWEEP LIVE</span></div>
+        <h1 id="heroTitle">Your channels.<br><em>One screen.</em></h1>
+        <p id="heroDescription">Your entertainment is ready.</p>
+        <div class="hero-actions">
+          <button id="watchNow" class="btn-primary">Watch now <span>▶</span></button>
+          <button id="openGuide" class="btn-ghost">TV Guide</button>
+        </div>
+      </div>
+      <div class="hub-bottom">
+        <div class="section-heading"><span>YOUR ENTERTAINMENT</span><small>SELECT AN EXPERIENCE</small></div>
+        <div class="app-rail">
+          <button class="app-tile tile-live focusable" data-action="channels"><span class="tile-icon">◉</span><b>Live TV</b><small>Channels</small></button>
+          <button class="app-tile focusable" data-action="guide"><span class="tile-icon">▤</span><b>TV Guide</b><small>What's on</small></button>
+          <button class="app-tile focusable" data-action="apps"><span class="tile-icon">▦</span><b>Apps</b><small>Your apps</small></button>
+          <button class="app-tile focusable" data-action="settings"><span class="tile-icon">⚙</span><b>Settings</b><small>TV setup</small></button>
+          <button class="app-tile focusable" data-action="remote"><span class="tile-icon">⌘</span><b>Phone Remote</b><small>Pair device</small></button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="channelOsd" class="channel-osd hidden">
+      <div class="osd-number" id="osdNumber">001</div>
+      <div><strong id="osdName">Channel</strong><small id="osdGroup">LIVE TELEVISION</small></div>
+      <span class="osd-live"><i></i> LIVE</span>
+    </aside>
+
+    <section id="channelDrawer" class="side-panel hidden">
+      <div class="panel-head"><div><span class="eyebrow">SWEEP LIVE</span><h2>Channels</h2></div><button class="close-btn" data-close="channelDrawer">✕</button></div>
+      <div id="channelList" class="channel-list"><div class="empty-state">Add an M3U playlist in Settings to load channels.</div></div>
+      <div class="panel-foot">↑ ↓ Navigate <span>OK Watch</span> <span>BACK Close</span></div>
+    </section>
+
+    <section id="guidePanel" class="side-panel hidden">
+      <div class="panel-head"><div><span class="eyebrow">PROGRAMME GUIDE</span><h2>TV Guide</h2></div><button class="close-btn" data-close="guidePanel">✕</button></div>
+      <div class="guide-now"><span class="live-dot"></span> NOW PLAYING <b id="guideNow">No channel selected</b></div>
+      <div id="guideList" class="channel-list"></div>
+    </section>
+
+    <section id="appsPanel" class="side-panel hidden">
+      <div class="panel-head"><div><span class="eyebrow">SMART HUB</span><h2>Apps</h2></div><button class="close-btn" data-close="appsPanel">✕</button></div>
+      <div class="apps-grid">
+        <button class="app-card focusable" data-url="https://www.youtube.com/tv"><span class="app-logo youtube">▶</span><b>YouTube</b><small>Open YouTube</small></button>
+        <button class="app-card focusable" data-url="https://www.netflix.com"><span class="app-logo netflix">N</span><b>Netflix</b><small>Open website</small></button>
+        <button class="app-card focusable" data-url="https://www.primevideo.com"><span class="app-logo prime">prime</span><b>Prime Video</b><small>Open website</small></button>
+        <button class="app-card focusable" data-action="browser"><span class="app-logo browser">◎</span><b>Web Browser</b><small>Open a website</small></button>
+        <button class="app-card focusable" data-action="settings"><span class="app-logo settings-logo">⚙</span><b>IPTV Setup</b><small>Playlist settings</small></button>
+      </div>
+      <p class="apps-note">Streaming apps open their supported websites. Sign-in, playback and DRM support depend on the TV browser and each provider.</p>
+    </section>
+
+    <section id="settingsPanel" class="side-panel settings-panel hidden">
+      <div class="panel-head"><div><span class="eyebrow">PERSONALISE YOUR TV</span><h2>Settings</h2></div><button class="close-btn" data-close="settingsPanel">✕</button></div>
+      <div class="settings-content">
+        <label>IPTV playlist URL <input id="playlistUrl" type="url" placeholder="https://example.com/playlist.m3u"></label>
+        <button id="loadUrl" class="btn-primary full">Load playlist URL</button>
+        <div class="or-line"><span>OR</span></div>
+        <label>Paste M3U playlist <textarea id="playlistText" rows="5" placeholder="#EXTM3U&#10;#EXTINF:-1,Channel name&#10;https://...m3u8"></textarea></label>
+        <div class="settings-row"><label class="file-label">Choose .m3u file<input id="playlistFile" type="file" accept=".m3u,.m3u8,.txt"></label><button id="loadText" class="btn-secondary">Load playlist</button></div>
+        <label>Channel start number <input id="startNumber" type="number" min="0" max="9999" value="1"></label>
+        <p class="hint">Playlist is stored in this TV browser. Some playlist hosts block browser access (CORS); in that case download the M3U file and upload it here or paste its contents. Only use streams you are authorised to access.</p>
+        <div id="settingsMessage" class="message"></div>
+        <button id="clearPlaylist" class="danger-button">Remove saved playlist</button>
+      </div>
+    </section>
+
+    <section id="pairPanel" class="pair-panel glass hidden">
+      <button class="close-btn" data-close="pairPanel">✕</button>
+      <span class="eyebrow">CONTROL YOUR TV FROM YOUR PHONE</span>
+      <h2>Pair your remote</h2>
+      <div class="pair-code" id="pairCode">------</div>
+      <p>Open <b id="remoteUrl">/remote</b> on your phone and enter this code.</p>
+      <div id="pairStatus" class="pair-status">Waiting for phone…</div>
+    </section>
+
+    <section id="browserPanel" class="side-panel hidden">
+      <div class="panel-head"><div><span class="eyebrow">WEB</span><h2>Open website</h2></div><button class="close-btn" data-close="browserPanel">✕</button></div>
+      <div class="settings-content"><label>Website address<input id="browserAddress" type="url" placeholder="https://example.com"></label><button id="openAddress" class="btn-primary full">Open website</button><p class="hint">The website opens in a new browser tab. A TV browser cannot embed every external app or bypass its DRM restrictions.</p></div>
+    </section>
+
+    <div id="standby" class="standby hidden"><div class="brand-mark">S</div><span>SWEEP CLOUD TV</span><small>Press POWER to wake</small></div>
+    <footer class="bottom-hint"><span>SWEEP CLOUD TV</span><span>OK SELECT&nbsp;&nbsp; BACK RETURN&nbsp;&nbsp; CH CHANNELS</span></footer>
+  </main>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
