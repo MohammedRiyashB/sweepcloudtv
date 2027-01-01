@@ -92,6 +92,11 @@ async def remote_socket(ws: WebSocket, code: str):
     room.remotes.add(ws)
     try:
         await ws.send_json({"type": "connected", "role": "remote", "tv_connected": room.tv is not None})
+        if room.tv is not None:
+            try:
+                await room.tv.send_json({"type": "remote_connected", "remote_count": len(room.remotes)})
+            except Exception:
+                room.tv = None
         while True:
             message = await ws.receive_text()
             if room.tv is not None:
