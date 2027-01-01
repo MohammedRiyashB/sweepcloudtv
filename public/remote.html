@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b0f">
+  <title>SWEEP Remote</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="remote-body">
+  <main class="remote-page">
+    <header class="remote-header"><a href="/" class="remote-brand"><span class="brand-mark">S</span><span>SWEEP <b>REMOTE</b></span></a><span id="connection" class="connection"><i></i> NOT CONNECTED</span></header>
+    <section id="pairing" class="pairing-card">
+      <div class="eyebrow">CONNECT TO YOUR TELEVISION</div>
+      <h1>Pair your<br><em>SWEEP TV.</em></h1>
+      <p>Enter the six-digit code shown on your TV screen.</p>
+      <form id="pairForm"><input id="pairInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required><button class="btn-primary" type="submit">Connect</button></form>
+      <p id="pairMessage" class="hint"></p>
+    </section>
+    <section id="remoteControl" class="remote-control hidden">
+      <div class="remote-title"><div><span class="eyebrow">CONNECTED DEVICE</span><h1>SWEEP <em>TV</em></h1></div><button id="disconnect" class="small-ghost">Disconnect</button></div>
+      <div class="remote-shell">
+        <div class="remote-top">
+          <button class="remote-key power" data-cmd="POWER" aria-label="Power">⏻</button>
+          <button class="remote-key source" data-cmd="SOURCE">SOURCE</button>
+        </div>
+        <div class="remote-numbers">
+          <button data-num="1">1</button><button data-num="2">2</button><button data-num="3">3</button>
+          <button data-num="4">4</button><button data-num="5">5</button><button data-num="6">6</button>
+          <button data-num="7">7</button><button data-num="8">8</button><button data-num="9">9</button>
+          <button data-cmd="TX_MIX" class="tiny-key">TV/MIX</button><button data-num="0">0</button><button data-cmd="PRE_CH" class="tiny-key">PRE-CH</button>
+        </div>
+        <div class="remote-volume-channel">
+          <div class="volume-block"><button data-cmd="VOL_UP">＋</button><span>VOL</span><button data-cmd="VOL_DOWN">−</button></div>
+          <div class="middle-block"><button data-cmd="MUTE" class="mute-key">◖ MUTE</button><button data-cmd="CH_LIST">CH LIST</button></div>
+          <div class="channel-block"><button data-cmd="CH_UP">⌃</button><span>CH</span><button data-cmd="CH_DOWN">⌄</button></div>
+        </div>
+        <div class="remote-shortcuts">
+          <button data-cmd="NETFLIX" class="shortcut netflix-key">NETFLIX</button>
+          <button data-cmd="HOME" class="home-key">⌂</button>
+          <button data-cmd="PRIME" class="shortcut prime-key">prime video</button>
+          <button data-cmd="GUIDE">GUIDE</button>
+        </div>
+        <div class="remote-nav">
+          <button data-cmd="RETURN" class="return-key">↶ RETURN</button>
+          <button data-cmd="UP" class="nav-up">▲</button>
+          <button data-cmd="EXIT" class="exit-key">EXIT</button>
+          <button data-cmd="LEFT" class="nav-left">◀</button>
+          <button data-cmd="OK" class="ok-key">OK</button>
+          <button data-cmd="RIGHT" class="nav-right">▶</button>
+          <button data-cmd="DOWN" class="nav-down">▼</button>
+        </div>
+        <div class="remote-colour">
+          <button data-cmd="RED" class="red-key">A</button><button data-cmd="GREEN" class="green-key">B</button><button data-cmd="YELLOW" class="yellow-key">C</button><button data-cmd="BLUE" class="blue-key">D</button>
+        </div>
+        <div class="remote-bottom">
+          <button data-cmd="INFO">INFO</button><button data-cmd="MENU">MENU</button><button data-cmd="TOOLS">TOOLS</button><button data-cmd="PLAY_PAUSE">▶/Ⅱ</button>
+        </div>
+      </div>
+      <div class="remote-footer"><button data-cmd="BACK" class="footer-key">BACK</button><button data-cmd="MUTE" class="footer-key">MUTE</button><span>SWEEP CLOUD TV · REMOTE</span></div>
+      <p class="remote-tip">Tap any key to control your TV. Keep this page open while connected.</p>
+    </section>
+  </main>
+  <script src="/assets/remote.js"></script>
+</body>
+</html>
